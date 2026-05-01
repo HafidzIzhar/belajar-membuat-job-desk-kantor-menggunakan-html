@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jobdesk Kantor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f4f0;
+      --surface: #ffffff;
+      --surface2: #f0efe9;
+      --border: rgba(0,0,0,0.1);
+      --border2: rgba(0,0,0,0.18);
+      --text: #1a1916;
+      --text2: #6b6a65;
+      --text3: #a09f9a;
+      --blue: #185FA5;
+      --blue-bg: #E6F1FB;
+      --blue-text: #0C447C;
+      --accent: #185FA5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    /* ── SIDEBAR ── */
+    .layout { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      width: 240px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 28px 0;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      z-index: 10;
+    }
+
+    .sidebar-logo {
+      padding: 0 24px 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .sidebar-logo .logo-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .sidebar-logo .logo-sub {
+      font-size: 12px;
+      color: var(--text2);
+      margin-top: 2px;
+    }
+
+    .nav-section {
+      padding: 0 12px;
+      margin-bottom: 8px;
+    }
+
+    .nav-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text3);
+      text-transform: uppercase;
+      padding: 0 12px;
+      margin-bottom: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--text2);
+      transition: all 0.15s;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .nav-item:hover { background: var(--surface2); color: var(--text); }
+    .nav-item.active { background: var(--blue-bg); color: var(--blue-text); font-weight: 500; }
+
+    .nav-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .nav-count {
+      margin-left: auto;
+      font-size: 11px;
+      background: var(--surface2);
+      padding: 2px 7px;
+      border-radius: 10px;
+      color: var(--text2);
+    }
+
+    .nav-item.active .nav-count {
+      background: rgba(24,95,165,0.15);
+      color: var(--blue-text);
+    }
+
+    /* ── MAIN ── */
+    .main {
+      margin-left: 240px;
+      flex: 1;
+      padding: 32px 36px;
+      max-width: calc(100% - 240px);
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .page-sub {
+      font-size: 14px;
+      color: var(--text2);
+      margin-top: 4px;
+    }
+
+    .topbar-right { display: flex; gap: 10px; align-items: center; }
+
+    .date-chip {
+      font-size: 13px;
+      color: var(--text2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    .btn-add {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .btn-add:hover { opacity: 0.88; }
+
+    /* ── STATS ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      transition: border-color 0.15s;
+    }
+
+    .stat-card:hover { border-color: var(--border2); }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text2);
+      margin-bottom: 6px;
+    }
+
+    .stat-val {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: var(--text3);
+      margin-top: 4px;
+    }
+
+    /* ── PROGRESS ── */
+    .progress-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .progress-info { flex: 1; }
+    .progress-title { font-size: 13px; font-weight: 500; margin-bottom: 8px; color: var(--text); }
+    .progress-bar { height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--blue); border-radius: 3px; transition: width 0.4s ease; }
+    .progress-pct { font-size: 22px; font-weight: 600; color: var(--blue); min-width: 52px; text-align: right; }
+
+    /* ── TASK LIST ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-title { font-size: 15px; font-weight: 600; color: var(--text); }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: transparent;
+      cursor: pointer;
+      color: var(--text2);
+      transition: all 0.15s;
+    }
+
+    .filter-btn:hover { background: var(--surface); border-color: var(--border2); }
+    .filter-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    .task-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+
+    .task-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+
+    .task-item:hover { border-color: var(--border2); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .task-item.done { opacity: 0.6; }
+    .task-item.done .task-text { text-decoration: line-through; color: var(--text2); }
+
+    .check-btn {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border2);
+      background: transparent;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .check-btn:hover { border-color: var(--blue); }
+    .task-item.done .check-btn { background: var(--blue); border-color: var(--blue); }
+
+    .check-btn svg { display: none; }
+    .task-item.done .check-btn svg { display: block; }
+
+    .task-body { flex: 1; min-width: 0; }
+    .task-text { font-size: 14px; color: var(--text); line-height: 1.4; }
+
+    .task-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 5px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 9px;
+      border-radius: 10px;
+    }
+
+    .badge-high { background: #FAECE7; color: #993C1D; }
+    .badge-med  { background: #FAEEDA; color: #854F0B; }
+    .badge-low  { background: #EAF3DE; color: #3B6D11; }
+    .badge-cat  { background: var(--surface2); color: var(--text2); border: 1px solid var(--border); }
+
+    .task-time {
+      font-size: 12px;
+      color: var(--text3);
+      white-space: nowrap;
+      margin-left: auto;
+    }
+
+    .task-del {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--text3);
+      font-size: 16px;
+      padding: 2px 4px;
+      border-radius: 4px;
+      line-height: 1;
+      transition: color 0.15s;
+    }
+
+    .task-del:hover { color: #E24B4A; }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: var(--text3);
+      font-size: 14px;
+      background: var(--surface);
+      border: 1px dashed var(--border2);
+      border-radius: 12px;
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.35);
+      z-index: 100;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 28px;
+      width: 440px;
+      max-width: 95vw;
+      border: 1px solid var(--border);
+      transform: translateY(8px);
+      transition: transform 0.2s;
+    }
+
+    .modal-overlay.open .modal { transform: none; }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-label { font-size: 13px; font-weight: 500; color: var(--text2); margin-bottom: 6px; display: block; }
+
+    .form-input, .form-select {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border2);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .form-input:focus, .form-select:focus { border-color: var(--blue); }
+
+    .modal-actions { display: flex; gap: 10px; margin-top: 20px; justify-content: flex-end; }
+
+    .btn-cancel {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      padding: 8px 18px;
+      border: 1px solid var(--border2);
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+      color: var(--text2);
+      transition: background 0.15s;
+    }
+
+    .btn-cancel:hover { background: var(--surface2); }
+
+    .btn-save {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 20px;
+      border: none;
+      border-radius: 8px;
+      background: var(--blue);
+      color: #fff;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .btn-save:hover { opacity: 0.88; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .sidebar { width: 200px; }
+      .main { margin-left: 200px; max-width: calc(100% - 200px); padding: 20px 18px; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .page-title { font-size: 22px; }
+    }
+
+    @media (max-width: 560px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; max-width: 100%; padding: 20px 16px; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-title">Jobdesk<br>Kantor</div>
+      <div class="logo-sub">Manajemen tugas harian</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Kategori</div>
+      <button class="nav-item active" onclick="filterTasks('semua')">
+        <span class="nav-dot" style="background:#185FA5"></span>
+        Semua Tugas
+        <span class="nav-count" id="cnt-semua">0</span>
+      </button>
+      <button class="nav-item" onclick="filterTasks('administrasi')">
+        <span class="nav-dot" style="background:#D85A30"></span>
+        Administrasi
+        <span class="nav-count" id="cnt-administrasi">0</span>
+      </button>
+      <button class="nav-item" onclick="filterTasks('keuangan')">
+        <span class="nav-dot" style="background:#BA7517"></span>
+        Keuangan
+        <span class="nav-count" id="cnt-keuangan">0</span>
+      </button>
+      <button class="nav-item" onclick="filterTasks('meeting')">
+        <span class="nav-dot" style="background:#185FA5"></span>
+        Meeting
+        <span class="nav-count" id="cnt-meeting">0</span>
+      </button>
+      <button class="nav-item" onclick="filterTasks('operasional')">
+        <span class="nav-dot" style="background:#1D9E75"></span>
+        Operasional
+        <span class="nav-count" id="cnt-operasional">0</span>
+      </button>
+      <button class="nav-item" onclick="filterTasks('hrd')">
+        <span class="nav-dot" style="background:#D4537E"></span>
+        HRD
+        <span class="nav-count" id="cnt-hrd">0</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div>
+        <div class="page-title" id="pageTitle">Semua Tugas</div>
+        <div class="page-sub">Kelola dan pantau pekerjaan harian Anda</div>
+      </div>
+      <div class="topbar-right">
+        <div class="date-chip" id="dateChip">—</div>
+        <button class="btn-add" onclick="openModal()">+ Tambah Tugas</button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Tugas</div>
+        <div class="stat-val" id="sTotal">0</div>
+        <div class="stat-sub">Semua kategori</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Selesai</div>
+        <div class="stat-val" id="sDone">0</div>
+        <div class="stat-sub">Sudah dikerjakan</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Belum Selesai</div>
+        <div class="stat-val" id="sPending">0</div>
+        <div class="stat-sub">Masih dalam proses</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Prioritas Tinggi</div>
+        <div class="stat-val" id="sHigh">0</div>
+        <div class="stat-sub">Perlu perhatian segera</div>
+      </div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="progress-section">
+      <div class="progress-info">
+        <div class="progress-title">Progres Hari Ini</div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progBar" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="progress-pct" id="progPct">0%</div>
+    </div>
+
+    <!-- TASKS -->
+    <div class="section-header">
+      <div class="section-title" id="sectionLabel">Daftar Tugas</div>
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="sortBy('default')">Semua</button>
+        <button class="filter-btn" onclick="sortBy('high')">Prioritas Tinggi</button>
+        <button class="filter-btn" onclick="sortBy('pending')">Belum Selesai</button>
+        <button class="filter-btn" onclick="sortBy('done')">Selesai</button>
+      </div>
+    </div>
+
+    <div class="task-list" id="taskList"></div>
+
+  </main>
+</div>
+
+<!-- MODAL TAMBAH TUGAS -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-title">Tambah Tugas Baru</div>
+    <div class="form-group">
+      <label class="form-label">Nama Tugas *</label>
+      <input class="form-input" id="inputText" placeholder="Contoh: Buat laporan bulanan..." />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Kategori</label>
+      <select class="form-select" id="inputCat">
+        <option value="administrasi">Administrasi</option>
+        <option value="keuangan">Keuangan</option>
+        <option value="meeting">Meeting</option>
+        <option value="operasional">Operasional</option>
+        <option value="hrd">HRD</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Prioritas</label>
+      <select class="form-select" id="inputPriority">
+        <option value="high">Tinggi</option>
+        <option value="med" selected>Sedang</option>
+        <option value="low">Rendah</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Waktu (opsional)</label>
+      <input class="form-input" id="inputTime" placeholder="Contoh: 09:00–10:00" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Batal</button>
+      <button class="btn-save" onclick="saveTask()">Simpan Tugas</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ── DATA ── */
+  let tasks = [
+    { id:1,  text:"Balas email klien dan mitra bisnis",             cat:"administrasi", priority:"high", time:"08:00–09:00", done:false },
+    { id:2,  text:"Review dan setujui laporan keuangan bulanan",    cat:"keuangan",     priority:"high", time:"09:00–10:00", done:false },
+    { id:3,  text:"Meeting mingguan tim divisi",                    cat:"meeting",      priority:"med",  time:"10:00–11:00", done:false },
+    { id:4,  text:"Input data absensi karyawan ke sistem",          cat:"hrd",          priority:"med",  time:"11:00–11:30", done:false },
+    { id:5,  text:"Rekap dan arsip dokumen kontrak bulan ini",      cat:"administrasi", priority:"low",  time:"11:30–12:00", done:false },
+    { id:6,  text:"Verifikasi invoice dan pengajuan pembayaran",    cat:"keuangan",     priority:"high", time:"13:00–14:00", done:false },
+    { id:7,  text:"Koordinasi kebutuhan perlengkapan kantor",       cat:"operasional",  priority:"low",  time:"14:00–14:30", done:false },
+    { id:8,  text:"Update progress proyek di sistem manajemen",     cat:"operasional",  priority:"med",  time:"14:30–15:00", done:false },
+    { id:9,  text:"Siapkan materi presentasi untuk besok",          cat:"meeting",      priority:"high", time:"15:00–16:00", done:false },
+    { id:10, text:"Proses rekrutmen: screening CV pelamar",         cat:"hrd",          priority:"med",  time:"16:00–17:00", done:false },
+  ];
+
+  let activeFilter = 'semua';
+  let activeSort   = 'default';
+
+  const priLabel  = { high:'Tinggi', med:'Sedang', low:'Rendah' };
+  const catColor  = {
+    administrasi: '#D85A30', keuangan: '#BA7517',
+    meeting: '#185FA5', operasional: '#1D9E75', hrd: '#D4537E'
+  };
+
+  /* ── RENDER ── */
+  function getVisible() {
+    let list = activeFilter === 'semua' ? [...tasks] : tasks.filter(t => t.cat === activeFilter);
+    if (activeSort === 'high')    list = list.filter(t => t.priority === 'high');
+    if (activeSort === 'pending') list = list.filter(t => !t.done);
+    if (activeSort === 'done')    list = list.filter(t => t.done);
+    return list;
+  }
+
+  function render() {
+    const visible = getVisible();
+    const el = document.getElementById('taskList');
+
+    if (!visible.length) {
+      el.innerHTML = '<div class="empty-state">Tidak ada tugas yang ditemukan.</div>';
+    } else {
+      el.innerHTML = visible.map(t => `
+        <div class="task-item ${t.done ? 'done' : ''}" id="task-${t.id}">
+          <button class="check-btn" onclick="toggle(${t.id})" title="Tandai selesai">
+            <svg width="11" height="8" viewBox="0 0 11 8" fill="none">
+              <path d="M1 4L4 7L10 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="task-body">
+            <div class="task-text">${t.text}</div>
+            <div class="task-meta">
+              <span class="badge badge-${t.priority}">${priLabel[t.priority]}</span>
+              <span class="badge badge-cat" style="border-color:${catColor[t.cat]}20; color:${catColor[t.cat]}">${t.cat}</span>
+            </div>
+          </div>
+          <div class="task-time">${t.time || '–'}</div>
+          <button class="task-del" onclick="deleteTask(${t.id})" title="Hapus tugas">×</button>
+        </div>
+      `).join('');
+    }
+
+    updateStats();
+    updateSidebar();
+  }
+
+  function updateStats() {
+    const done    = tasks.filter(t => t.done).length;
+    const total   = tasks.length;
+    const pct     = total ? Math.round(done / total * 100) : 0;
+    document.getElementById('sTotal').textContent   = total;
+    document.getElementById('sDone').textContent    = done;
+    document.getElementById('sPending').textContent = total - done;
+    document.getElementById('sHigh').textContent    = tasks.filter(t => t.priority === 'high' && !t.done).length;
+    document.getElementById('progBar').style.width  = pct + '%';
+    document.getElementById('progPct').textContent  = pct + '%';
+  }
+
+  function updateSidebar() {
+    const cats = ['semua','administrasi','keuangan','meeting','operasional','hrd'];
+    cats.forEach(c => {
+      const cnt = c === 'semua' ? tasks.filter(t => !t.done).length
+                                : tasks.filter(t => t.cat === c && !t.done).length;
+      const el = document.getElementById('cnt-' + c);
+      if (el) el.textContent = cnt;
+    });
+  }
+
+  /* ── ACTIONS ── */
+  function toggle(id) {
+    const t = tasks.find(x => x.id === id);
+    if (t) { t.done = !t.done; render(); }
+  }
+
+  function deleteTask(id) {
+    tasks = tasks.filter(x => x.id !== id);
+    render();
+  }
+
+  function filterTasks(cat) {
+    activeFilter = cat;
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    const navItems = document.querySelectorAll('.nav-item');
+    const labels = ['semua','administrasi','keuangan','meeting','operasional','hrd'];
+    navItems.forEach((b, i) => { if (labels[i] === cat) b.classList.add('active'); });
+    const titles = {
+      semua:'Semua Tugas', administrasi:'Administrasi',
+      keuangan:'Keuangan', meeting:'Meeting',
+      operasional:'Operasional', hrd:'HRD'
+    };
+    document.getElementById('pageTitle').textContent = titles[cat] || 'Tugas';
+    render();
+  }
+
+  function sortBy(type) {
+    activeSort = type;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    render();
+  }
+
+  /* ── MODAL ── */
+  function openModal() {
+    document.getElementById('modalOverlay').classList.add('open');
+    document.getElementById('inputText').focus();
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.getElementById('inputText').value = '';
+    document.getElementById('inputTime').value = '';
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  function saveTask() {
+    const text = document.getElementById('inputText').value.trim();
+    if (!text) { document.getElementById('inputText').focus(); return; }
+    tasks.push({
+      id: Date.now(),
+      text,
+      cat:      document.getElementById('inputCat').value,
+      priority: document.getElementById('inputPriority').value,
+      time:     document.getElementById('inputTime').value.trim() || '–',
+      done:     false
+    });
+    closeModal();
+    render();
+  }
+
+  /* ── DATE ── */
+  const DAYS   = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const now    = new Date();
+  document.getElementById('dateChip').textContent =
+    `${DAYS[now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]} ${now.getFullYear()}`;
+
+  /* ── ENTER KEY ── */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'Enter' && document.getElementById('modalOverlay').classList.contains('open')) saveTask();
+  });
+
+  /* ── INIT ── */
+  render();
+</script>
+</body>
+</html>
